@@ -1,0 +1,8 @@
+# Postproceso de máscaras a polígonos con atributos (Notebook 08)
+experiment_name: postprocess_default
+postprocess:
+  opening_radius_px: 1
+  closing_radius_px: 1
+  min_object_area_m2: 400.0
+  connectivity: 8
+  fai_dense_min: 0.08

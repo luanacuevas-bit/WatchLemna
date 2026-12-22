@@ -1,0 +1,181 @@
+2026-12-01 21:42 | luanacuevas-bit | Initial commit
+ README.md | 1 +
+ 1 file changed, 1 insertion(+)
+
+2026-12-01 23:02 | CHARLS362 | primer commit de subida del proyecto
+ ARQUITECTURA_DESARROLLO.md                         | 721 +++++++++++++++++++++
+ Plan_Desarrollo_Lemna_Titicaca_OpenSource.md       | 224 +++++++
+ Plan_Lemna_Titicaca (1).docx                       | Bin 0 -> 60261 bytes
+ lemna-titicaca/.gitignore                          |  36 +
+ lemna-titicaca/.pre-commit-config.yaml             |  12 +
+ lemna-titicaca/LICENSE                             |  21 +
+ lemna-titicaca/Makefile                            |  30 +
+ lemna-titicaca/README.md                           |  41 ++
+ lemna-titicaca/configs/base.yaml                   |  54 ++
+ lemna-titicaca/configs/postprocess.yaml            |  12 +
+ lemna-titicaca/configs/preprocess.yaml             |  33 +
+ lemna-titicaca/configs/rf.yaml                     |  39 ++
+ lemna-titicaca/configs/threshold.yaml              |  20 +
+ lemna-titicaca/configs/unet.yaml                   |  29 +
+ lemna-titicaca/data/external/.gitkeep              |   0
+ lemna-titicaca/data/interim/.gitkeep               |   0
+ lemna-titicaca/data/labels/.gitkeep                |   0
+ lemna-titicaca/data/processed/.gitkeep             |   0
+ lemna-titicaca/data/raw/.gitkeep                   |   0
+ lemna-titicaca/data/reference/.gitkeep             |   0
+ lemna-titicaca/environment.yml                     |  33 +
+ lemna-titicaca/models/.gitkeep                     |   0
+ lemna-titicaca/notebooks/00_setup_entorno.ipynb    | 115 ++++
+ lemna-titicaca/notebooks/01_descarga.ipynb         | 134 ++++
+ lemna-titicaca/notebooks/02_preprocesamiento.ipynb | 142 ++++
+ lemna-titicaca/notebooks/03_indices_umbral.ipynb   | 130 ++++
+ .../notebooks/04_dataset_etiquetas.ipynb           | 166 +++++
+ lemna-titicaca/notebooks/05_entrenamiento_rf.ipynb | 124 ++++
+ .../notebooks/06_entrenamiento_unet.ipynb          |  90 +++
+ .../notebooks/07_postproceso_poligonos.ipynb       | 146 +++++
+ .../notebooks/08_evaluacion_validacion.ipynb       | 114 ++++
+ .../notebooks/09_series_temporales.ipynb           | 122 ++++
+ lemna-titicaca/notebooks/10_mapa_web_figuras.ipynb | 100 +++
+ lemna-titicaca/notebooks/sandbox/.gitkeep          |   0
+ lemna-titicaca/pyproject.toml                      |  55 ++
+ lemna-titicaca/reports/.gitkeep                    |   0
+ lemna-titicaca/results/experiments.csv             |   1 +
+ lemna-titicaca/results/final/.gitkeep              |   0
+ lemna-titicaca/results/runs/.gitkeep               |   0
+ lemna-titicaca/run_pipeline.py                     | 112 ++++
+ lemna-titicaca/src/lemna/__init__.py               |   3 +
+ lemna-titicaca/src/lemna/config.py                 | 108 +++
+ lemna-titicaca/src/lemna/features.py               |  92 +++
+ lemna-titicaca/src/lemna/indices.py                |  89 +++
+ lemna-titicaca/src/lemna/io.py                     |  91 +++
+ lemna-titicaca/src/lemna/labels.py                 |  73 +++
+ lemna-titicaca/src/lemna/masks.py                  |  71 ++
+ lemna-titicaca/src/lemna/metrics.py                | 122 ++++
+ lemna-titicaca/src/lemna/models/__init__.py        |   1 +
+ lemna-titicaca/src/lemna/models/pixel.py           | 161 +++++
+ lemna-titicaca/src/lemna/models/threshold.py       |  67 ++
+ lemna-titicaca/src/lemna/models/unet.py            | 152 +++++
+ lemna-titicaca/src/lemna/postprocess.py            | 166 +++++
+ lemna-titicaca/src/lemna/split.py                  | 112 ++++
+ lemna-titicaca/src/lemna/stac.py                   | 141 ++++
+ lemna-titicaca/src/lemna/tracking.py               | 276 ++++++++
+ lemna-titicaca/src/lemna/viz.py                    | 117 ++++
+ lemna-titicaca/tests/test_config_tracking.py       |  74 +++
+ lemna-titicaca/tests/test_indices_masks.py         |  55 ++
+ lemna-titicaca/tests/test_models_split_metrics.py  |  84 +++
+ lemna-titicaca/web/.gitkeep                        |   0
+ 61 files changed, 4911 insertions(+)
+
+2026-12-01 23:08 | CHARLS362 | primer commit del proyecto
+2026-12-01 23:24 | CHARLS362 | feat(pipeline): agrega notebooks 00-10, modulos restantes de lemna y tests
+ .../notebooks/00_setup_environment.ipynb           | 102 ++++++++
+ lemna-titicaca/notebooks/01_download_s2.ipynb      | 121 ++++++++++
+ .../notebooks/02_preprocess_scenes.ipynb           | 133 +++++++++++
+ lemna-titicaca/notebooks/03_compute_indices.ipynb  | 103 ++++++++
+ .../notebooks/04_threshold_baseline.ipynb          | 109 +++++++++
+ lemna-titicaca/notebooks/05_build_dataset.ipynb    | 145 ++++++++++++
+ .../notebooks/06_train_pixel_model.ipynb           | 117 ++++++++++
+ lemna-titicaca/notebooks/07_train_unet.ipynb       | 101 ++++++++
+ .../notebooks/08_postprocess_polygons.ipynb        | 128 ++++++++++
+ lemna-titicaca/notebooks/09_evaluate_models.ipynb  | 102 ++++++++
+ .../notebooks/10_coverage_timeseries.ipynb         | 112 +++++++++
+ lemna-titicaca/notebooks/sandbox/.gitkeep          |   0
+ lemna-titicaca/run_pipeline.py                     |   3 +-
+ lemna-titicaca/src/lemna/dataset/__init__.py       |   1 +
+ lemna-titicaca/src/lemna/dataset/labels.py         |  79 +++++++
+ lemna-titicaca/src/lemna/dataset/patches.py        |  66 ++++++
+ lemna-titicaca/src/lemna/dataset/spatial_split.py  | 199 ++++++++++++++++
+ lemna-titicaca/src/lemna/evaluation/__init__.py    |   1 +
+ lemna-titicaca/src/lemna/evaluation/metrics.py     | 177 ++++++++++++++
+ lemna-titicaca/src/lemna/evaluation/validation.py  |  99 ++++++++
+ lemna-titicaca/src/lemna/features/__init__.py      |   1 +
+ .../src/lemna/features/feature_matrix.py           |  56 +++++
+ .../src/lemna/features/spectral_indices.py         | 113 +++++++++
+ lemna-titicaca/src/lemna/features/texture.py       |  68 ++++++
+ lemna-titicaca/src/lemna/models/__init__.py        |   1 +
+ .../src/lemna/models/pixel_classifier.py           | 171 ++++++++++++++
+ lemna-titicaca/src/lemna/models/threshold.py       | 121 ++++++++++
+ lemna-titicaca/src/lemna/models/unet.py            | 147 ++++++++++++
+ .../src/lemna/postprocessing/__init__.py           |   1 +
+ .../src/lemna/postprocessing/morphology.py         |  78 +++++++
+ .../src/lemna/postprocessing/vectorize.py          | 162 +++++++++++++
+ lemna-titicaca/src/lemna/tracking/__init__.py      |   1 +
+ lemna-titicaca/src/lemna/tracking/registry.py      | 134 +++++++++++
+ lemna-titicaca/src/lemna/tracking/run.py           | 260 +++++++++++++++++++++
+ lemna-titicaca/src/lemna/visualization/__init__.py |   1 +
+ .../src/lemna/visualization/composites.py          |  84 +++++++
+ .../src/lemna/visualization/evaluation_plots.py    |  95 ++++++++
+ lemna-titicaca/tests/conftest.py                   |  50 ++++
+ lemna-titicaca/tests/dataset/test_spatial_split.py |  42 ++++
+ lemna-titicaca/tests/evaluation/test_metrics.py    |  41 ++++
+ .../tests/features/test_spectral_indices.py        |  52 +++++
+ .../tests/postprocessing/test_vectorize.py         |  39 ++++
+ lemna-titicaca/tests/test_config_paths_tracking.py |  93 ++++++++
+ 43 files changed, 3708 insertions(+), 1 deletion(-)
+
+2026-12-07 17:59 | Stefany Marie | feat(notebooks): mejora calibracion y diagnostico en 04 y 05
+ .../notebooks/04_threshold_baseline.ipynb          | 139 +++++++++++++++++++--
+ lemna-titicaca/notebooks/05_build_dataset.ipynb    | 103 ++++++++++++---
+ 2 files changed, 215 insertions(+), 27 deletions(-)
+
+2026-12-08 22:40 | luanacuevas-bit | update(notebooks): actualiza 00_setup_environment y 01_download_s2
+ .../notebooks/00_setup_environment.ipynb           | 187 +++++++++++++++++----
+ lemna-titicaca/notebooks/01_download_s2.ipynb      | 167 +++++++++++++-----
+ 2 files changed, 283 insertions(+), 71 deletions(-)
+
+2026-12-09 14:54 | quispemerhi350-create | Add files via upload
+ .../notebooks/02_preprocess_scenes.ipynb           | 139 +++++++++++++++++++--
+ lemna-titicaca/notebooks/03_compute_indices.ipynb  | 107 ++++++++++++++--
+ 2 files changed, 223 insertions(+), 23 deletions(-)
+
+2026-12-09 15:08 | quispemerhi350-create | Merge pull request #2 from luanacuevas-bit/quispemerhi350-create-patch-1
+2026-12-09 17:43 | mariestefany | Merge pull request #1 from luanacuevas-bit/stage/04-05-baseline-dataset
+2026-12-11 00:25 | CHARLS362 | feat(pipeline): descarga paralela YYYY/MM/DD, auto-etiquetado y rigor cientifico en notebooks 01-10
+ lemna-titicaca/configs/base.yaml                   |   4 +-
+ lemna-titicaca/notebooks/01_download_s2.ipynb      |  55 ++++-
+ .../notebooks/02_preprocess_scenes.ipynb           |  86 +++++--
+ lemna-titicaca/notebooks/03_compute_indices.ipynb  |  46 +++-
+ .../notebooks/04_threshold_baseline.ipynb          |  40 ++++
+ lemna-titicaca/notebooks/05_build_dataset.ipynb    | 168 +++++++++-----
+ .../notebooks/06_train_pixel_model.ipynb           | 105 ++++++++-
+ lemna-titicaca/notebooks/07_train_unet.ipynb       |  38 +++-
+ .../notebooks/08_postprocess_polygons.ipynb        |  43 +++-
+ lemna-titicaca/notebooks/09_evaluate_models.ipynb  |  32 +++
+ .../notebooks/10_coverage_timeseries.ipynb         |  71 ++++--
+ lemna-titicaca/src/lemna/acquisition/grid.py       |  70 ++++++
+ .../src/lemna/acquisition/s2_download.py           | 240 ++++++++++++++------
+ .../src/lemna/acquisition/stac_search.py           |  79 +++++--
+ lemna-titicaca/src/lemna/dataset/auto_labeler.py   | 248 +++++++++++++++++++++
+ lemna-titicaca/src/lemna/paths.py                  |  32 ++-
+ .../tests/acquisition/test_grid_and_paths.py       |  55 +++++
+ lemna-titicaca/tests/dataset/test_auto_labeler.py  |  75 +++++++
+ 18 files changed, 1260 insertions(+), 227 deletions(-)
+
+2026-12-11 00:55 | CHARLS362 | feat(pipeline): descarga paralela 2024-2026, entorno local, parches sin fuga y rigor notebooks 00-10
+ .gitignore                                         |   8 +
+ lemna-titicaca/configs/base.yaml                   |   4 +-
+ lemna-titicaca/configs/download.yaml               |   1 +
+ .../notebooks/00_setup_environment.ipynb           | 437 +++++++++++++++++++--
+ lemna-titicaca/notebooks/01_download_s2.ipynb      |  42 +-
+ .../notebooks/02_preprocess_scenes.ipynb           |  26 +-
+ lemna-titicaca/notebooks/03_compute_indices.ipynb  |  21 +-
+ .../notebooks/04_threshold_baseline.ipynb          |  58 ++-
+ lemna-titicaca/notebooks/05_build_dataset.ipynb    | 148 +++++--
+ .../notebooks/06_train_pixel_model.ipynb           | 127 +++++-
+ lemna-titicaca/notebooks/07_train_unet.ipynb       | 129 +++++-
+ .../notebooks/08_postprocess_polygons.ipynb        |  29 +-
+ lemna-titicaca/notebooks/09_evaluate_models.ipynb  |  39 +-
+ .../notebooks/10_coverage_timeseries.ipynb         |  29 +-
+ lemna-titicaca/src/lemna/acquisition/grid.py       |  70 ++++
+ .../src/lemna/acquisition/s2_download.py           | 118 ++++++
+ .../src/lemna/acquisition/stac_search.py           |  43 +-
+ lemna-titicaca/src/lemna/config.py                 |   5 +-
+ lemna-titicaca/src/lemna/dataset/auto_labeler.py   | 306 +++++++++++++++
+ lemna-titicaca/src/lemna/dataset/patches.py        |  91 +++++
+ lemna-titicaca/src/lemna/dataset/spatial_split.py  |   8 +
+ lemna-titicaca/src/lemna/environment.py            |  66 ++++
+ .../src/lemna/models/pixel_classifier.py           |  59 ++-
+ lemna-titicaca/src/lemna/models/unet.py            |  80 +++-
+ lemna-titicaca/tests/dataset/test_auto_labeler.py  |  75 ++++
+ .../tests/dataset/test_patches_and_scene_pred.py   |  89 +++++
+ 26 files changed, 1960 insertions(+), 148 deletions(-)

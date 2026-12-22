@@ -1,0 +1,14 @@
+# Nivel 3 — U-Net ligera con encoder ResNet18 (Notebook 07, opcional en Colab)
+experiment_name: unet_resnet18_4bands
+unet:
+  enabled: false
+  encoder_name: resnet18
+  encoder_weights: imagenet
+  input_bands: [B03, B04, B08, B11]
+  patch_size_px: 64
+  num_classes: 4
+  batch_size: 16
+  epochs: 40
+  learning_rate: 0.001
+  weight_decay: 0.0001
+  early_stopping_patience: 8

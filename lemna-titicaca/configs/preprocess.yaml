@@ -1,0 +1,13 @@
+# Parámetros de preprocesamiento (Notebook 02)
+experiment_name: preprocess_scenes
+preprocess:
+  scl_invalid_classes: [3, 8, 9, 10]
+  cloud_dilation_px: 1
+  water_mask_source: jrc_gsw
+  jrc_occurrence_min_pct: 20.0
+  mndwi_water_threshold: 0.0
+  shore_buffer_m: 30.0
+  min_valid_water_fraction: 0.70
+  baseline_0400_date: "2022-01-25"
+  baseline_0400_offset: -1000.0
+  reflectance_scale: 10000.0

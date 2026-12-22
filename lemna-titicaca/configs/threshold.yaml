@@ -1,0 +1,11 @@
+# Nivel 1 — Línea base por umbral espectral (Notebook 04)
+experiment_name: threshold_fai_ndvi
+threshold:
+  calibration_mode: visual
+  fai_min: 0.02
+  ndvi_min: 0.20
+  ndvi_max: 0.85
+  use_ndavi: false
+  ndavi_min: 0.15
+  fai_grid: [0.005, 0.01, 0.02, 0.03, 0.04, 0.05]
+  ndvi_grid: [0.10, 0.15, 0.20, 0.25, 0.30]

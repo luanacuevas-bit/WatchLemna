@@ -1,0 +1,11 @@
+# Nivel 2 — Ablación 1: solo bandas espectrales
+experiment_name: rf_bands
+pixel_model:
+  algorithm: random_forest
+  features: [B02, B03, B04, B05, B06, B07, B08, B8A, B11, B12]
+  n_estimators: 300
+  max_depth: 20
+  min_samples_leaf: 5
+  class_weight: balanced
+  probability_threshold: 0.50
+  cv_folds: 5

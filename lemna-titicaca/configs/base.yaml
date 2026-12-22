@@ -1,0 +1,14 @@
+# Configuración base compartida por todas las etapas
+experiment_name: base
+random_seed: 42
+
+project:
+  name: lemna-titicaca
+  target_crs: EPSG:32719
+  target_resolution_m: 10
+  aoi_filename: puno_bay.geojson
+  colab_drive_root: /content/drive/MyDrive/lemna-titicaca
+
+dates:
+  start_date: "2024-01-01"
+  end_date: "2026-12-31"

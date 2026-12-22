@@ -1,0 +1,29 @@
+# Nivel 2 — Ablación 4: XGBoost con bandas + índices + textura local 3x3
+experiment_name: xgb_bands_indices_texture
+pixel_model:
+  algorithm: xgboost
+  features:
+    - B02
+    - B03
+    - B04
+    - B05
+    - B06
+    - B07
+    - B08
+    - B8A
+    - B11
+    - B12
+    - ndvi
+    - fai
+    - ndavi
+    - B08_mean_3px
+    - B08_std_3px
+    - fai_mean_3px
+    - fai_std_3px
+  n_estimators: 300
+  max_depth: 6
+  learning_rate: 0.05
+  subsample: 0.80
+  colsample_bytree: 0.80
+  probability_threshold: 0.50
+  cv_folds: 5

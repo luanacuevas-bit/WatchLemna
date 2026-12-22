@@ -1,0 +1,11 @@
+# Parámetros de descarga Sentinel-2 L2A (Notebook 01)
+experiment_name: download_s2
+download:
+  stac_api_url: https://planetarycomputer.microsoft.com/api/stac/v1
+  collection: sentinel-2-l2a
+  cloud_cover_max_pct: 25.0
+  bands: [B02, B03, B04, B05, B06, B07, B08, B8A, B11, B12]
+  include_scl: true
+  timeout_s: 60
+  max_retries: 3
+  max_workers: 8

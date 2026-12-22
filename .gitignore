@@ -6,8 +6,6 @@ __pycache__/
 .ipynb_checkpoints/
 cache_parches/
 **/cache_parches/
-lemna-titicaca/data/
-lemna-titicaca/results/
 *.npy
 *.npz
 *.mp4
@@ -22,9 +20,11 @@ lemna-titicaca/results/
 *.rar
 *.tar.gz
 *.csv
+!lemna-titicaca/results/experiments.csv
 *.parquet
 *.shp
 *.shx
 *.dbf
 *.gpkg
 *.geojson
+!lemna-titicaca/data/aoi/puno_bay.geojson

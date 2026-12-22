@@ -1,0 +1,33 @@
+{
+  "type": "FeatureCollection",
+  "name": "puno_bay",
+  "crs": {
+    "type": "name",
+    "properties": {
+      "name": "urn:ogc:def:crs:OGC:1.3:CRS84"
+    }
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "bahia_interior_puno_y_coata",
+        "description": "Poligono piloto: Bahia Interior de Puno y desembocadura del rio Coata (Lago Titicaca)"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-70.055, -15.875],
+            [-69.920, -15.875],
+            [-69.855, -15.700],
+            [-69.855, -15.555],
+            [-70.015, -15.555],
+            [-70.055, -15.760],
+            [-70.055, -15.875]
+          ]
+        ]
+      }
+    }
+  ]
+}
